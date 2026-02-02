@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
+pyotp
+cryptography
+argon2-cffi
+
+qrcode
+pillow
+
+requests
