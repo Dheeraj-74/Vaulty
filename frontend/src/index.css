@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+    /* 1. Base Pastels (Backgrounds/Soft UI) */
+    --color-pastel-red: #FFADAD;
+    --color-pastel-orange: #FFD6A5;
+    --color-pastel-yellow: #FDFFB6;
+    --color-pastel-green: #CAFFBF;
+    --color-pastel-cyan: #9BF6FF;
+    --color-pastel-blue: #A0C4FF;
+    --color-pastel-purple: #BDB2FF;
+    --color-pastel-pink: #FFC6FF;
+    --color-pastel-white: #F8F9FA;
+
+    /* 2. Deep/Vibrant Accents (Text, Buttons, Icons) - "Darker Shades" */
+    --color-deep-red: #E65F5C;
+    --color-deep-orange: #F4A261;
+    --color-deep-yellow: #E9C46A;
+    --color-deep-green: #2A9D8F;
+    --color-deep-cyan: #264653;
+    --color-deep-blue: #457B9D;
+    --color-deep-purple: #7B2CBF;
+    --color-deep-pink: #C05299;
+}
+
+@layer base {
+    body {
+        /* Darker Beige/Tan Gradient Background */
+        background: linear-gradient(135deg, #F5EBD7 0%, #E8DCC8 50%, #D9CCBB 100%);
+        background-attachment: fixed;
+        background-size: 200% 200%;
+        animation: gradient-flow 20s ease infinite;
+        @apply text-gray-800 font-sans antialiased min-h-screen relative overflow-x-hidden;
+    }
+
+    @keyframes gradient-flow {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+}
+
+@layer components {
+
+    /* Premium Glassmorphism - Warm Tint */
+    .glass-panel {
+        @apply bg-[#FFFDF5]/70 backdrop-blur-xl border border-white/60 shadow-2xl rounded-3xl transition-all hover:bg-[#FFFDF5]/80;
+    }
+
+    /* Floating Inputs */
+    .glass-input {
+        @apply bg-white/50 backdrop-blur-md border border-white/60 focus:border-deep-purple focus:ring-4 focus:ring-deep-purple/10 text-gray-700 font-medium rounded-xl px-5 py-3 outline-none transition-all placeholder:text-gray-400 w-full;
+    }
+
+    /* Vibrant Buttons */
+    .glass-button {
+        @apply px-6 py-3 rounded-xl font-bold transition-all transform active:scale-95 shadow-lg border border-white/20 flex items-center justify-center gap-2;
+    }
+
+    /* Utility for Card Headers */
+    .card-header {
+        @apply text-lg font-bold flex items-center gap-2 mb-4;
+    }
+}
