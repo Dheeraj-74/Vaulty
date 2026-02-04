@@ -1,8 +1,6 @@
-# Create .gitignore to exclude unnecessary files
-@"
 __pycache__/
 *.pyc
 .venv/
 node_modules/
 .vscode/
-"@ | Out-File -Encoding UTF8 .gitignore
+.env
